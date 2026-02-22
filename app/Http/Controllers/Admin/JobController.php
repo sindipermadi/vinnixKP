@@ -111,7 +111,7 @@ class JobController extends Controller
         }
 
         $data = $request->validate([
-            'status' => ['required', 'in:pending,reviewed,accepted,rejected'],
+            'status'     => ['required', 'in:pending,reviewed,accepted,rejected'],
             'admin_note' => ['nullable', 'string'],
         ]);
 

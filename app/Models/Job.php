@@ -4,13 +4,13 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use App\Models\JobApplication;
 
 class Job extends Model
 {
     use HasFactory;
 
-    protected $table = 'job_posts';   // ← WAJIB
+    // tabel di DB
+    protected $table = 'job_posts';
 
     protected $fillable = [
         'posted_by',
@@ -40,10 +40,7 @@ class Job extends Model
     }
 
     public function applications()
-{
-    return $this->hasMany(JobApplication::class, 'job_id');
-}
-
-
-
+    {
+        return $this->hasMany(JobApplication::class, 'job_id');
+    }
 }

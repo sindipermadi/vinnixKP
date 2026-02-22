@@ -138,7 +138,12 @@
                                 }
                             @endphp
 
-                            <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black/5">
+                            {{-- MODIF: klik area video sekali → anggap user sudah mulai menonton --}}
+                            <div
+                                class="aspect-video w-full rounded-2xl overflow-hidden bg-black/5 cursor-pointer"
+                                @click.once="scrolledBottom = true"
+                                title="Klik untuk mulai menonton video"
+                            >
                                 <iframe
                                     src="{{ $videoUrl }}"
                                     class="w-full h-full"
@@ -150,6 +155,18 @@
 
                         {{-- KONTEN TEKS – AREA SCROLL --}}
                         <div
+                            x-ref="contentBox"
+                            x-init="
+                                $nextTick(() => {
+                                    const el = $refs.contentBox;
+                                    if (!el) return;
+
+                                    // Kalau teks pendek (tidak bisa di-scroll), anggap sudah sampai bawah
+                                    if (el.scrollHeight <= el.clientHeight + 5 && !scrolledBottom) {
+                                        scrolledBottom = true;
+                                    }
+                                })
+                            "
                             class="border border-gray-100 rounded-2xl px-4 py-3 max-h-[350px] overflow-y-auto text-sm
                                    leading-relaxed text-gray-700 bg-gray-50"
                             @scroll="checkScroll"
@@ -178,7 +195,8 @@
                         </form>
 
                         <p class="text-[11px] text-gray-400">
-                            * Scroll materi sampai bawah supaya tombol selesai aktif pertama kali.
+                            * Untuk materi teks: scroll sampai bawah (kalau ada scroll).  
+                            * Untuk materi video: klik area video terlebih dahulu agar tombol selesai aktif.
                         </p>
                     </div>
                 </main>

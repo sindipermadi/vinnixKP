@@ -14,6 +14,8 @@ use App\Http\Controllers\Admin\AdminCourseController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\Admin\CourseModuleController;
 
+use App\Http\Controllers\Auth\GoogleController;
+
 use App\Http\Controllers\HelpViewerController;
 
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
@@ -37,6 +39,15 @@ use App\Http\Controllers\Mentor\CourseModuleController as MentorCourseModuleCont
 Route::get('/', function () {
     return redirect()->route('login');
 });
+
+// =========================
+// GOOGLE OAUTH ROUTES
+// =========================
+Route::get('/auth/google', [GoogleController::class, 'redirect'])
+    ->name('auth.google.redirect');
+
+Route::get('/auth/google/callback', [GoogleController::class, 'callback'])
+    ->name('auth.google.callback');
 
 // Auth Breeze (login, register, dll)
 require __DIR__ . '/auth.php';

@@ -24,12 +24,13 @@ class User extends Authenticatable
     /**
      * Fields yang bisa diisi mass assignment
      */
-    protected $fillable = [
-        'name',
-        'email',
-        'password',
-        'role',
-        'status',
+protected $fillable = [
+    'name',
+    'email',
+    'password',
+    'google_id',
+    'role',
+    'status',
 
         // field profil
         'phone',

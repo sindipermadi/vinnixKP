@@ -1,6 +1,5 @@
 <x-guest-layout>
     <div
-        x-data="{ showGoogle:false, showFacebook:false }"
         class="w-full flex flex-col md:flex-row items-stretch
                px-6 md:px-16 lg:px-24
                py-6 md:py-8
@@ -86,48 +85,44 @@
                         @endif
                     </div>
 
-                    {{-- Ada kendala... --}}
+                    {{-- Ada kendala --}}
                     @if (Route::has('password.request'))
                         <a href="{{ route('password.request') }}" class="text-xs text-gray-500 hover:underline">
                             Ada kendala saat masuk?
                         </a>
-                    @else
-                        <p class="text-xs text-gray-500">
-                            Ada kendala saat masuk?
-                        </p>
                     @endif
 
                     {{-- Tombol Masuk --}}
                     <button
                         type="submit"
-                        class="w-56 h-11 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-semibold flex items-center justify-center shadow-md"
+                        class="w-full h-11 rounded-full 
+                               bg-gradient-to-r from-blue-500 to-blue-600 
+                               hover:from-blue-600 hover:to-blue-700
+                               active:scale-[0.98]
+                               text-white text-sm font-semibold 
+                               flex items-center justify-center 
+                               shadow-lg hover:shadow-xl
+                               transition-all duration-200"
                     >
                         Masuk
                     </button>
 
-                    {{-- Or sign in with --}}
+                    {{-- Google Login --}}
                     <div class="pt-3">
                         <p class="text-xs text-gray-500 mb-2">Atau masuk dengan</p>
 
-                        <div class="flex items-center gap-3">
-                            <button
-                                type="button"
-                                @click="showGoogle = true"
-                                class="flex-1 flex items-center justify-center gap-2 rounded-full bg-gray-100 hover:bg-gray-200 py-2 text-xs font-medium text-gray-700"
-                            >
-                                <span>G</span>
-                                <span>Google</span>
-                            </button>
-
-                            <button
-                                type="button"
-                                @click="showFacebook = true"
-                                class="flex-1 flex items-center justify-center gap-2 rounded-full bg-gray-100 hover:bg-gray-200 py-2 text-xs font-medium text-gray-700"
-                            >
-                                <span>f</span>
-                                <span>Facebook</span>
-                            </button>
-                        </div>
+                        <a
+                            href="{{ route('auth.google.redirect') }}"
+                            class="w-full flex items-center justify-center gap-3 rounded-full bg-gray-100 hover:bg-gray-200 py-2 text-xs font-medium text-gray-700 transition"
+                        >
+                            <svg class="w-4 h-4" viewBox="0 0 48 48">
+                                <path fill="#EA4335" d="M24 9.5c3.54 0 6.73 1.22 9.23 3.61l6.9-6.9C35.9 2.36 30.39 0 24 0 14.82 0 6.87 5.16 2.82 12.66l8.03 6.23C12.86 13.06 17.96 9.5 24 9.5z"/>
+                                <path fill="#4285F4" d="M46.14 24.5c0-1.64-.15-3.21-.42-4.73H24v9.01h12.42c-.54 2.92-2.18 5.4-4.65 7.07l7.19 5.6c4.2-3.87 6.63-9.57 6.63-16.95z"/>
+                                <path fill="#FBBC05" d="M10.85 28.89a14.47 14.47 0 010-9.78l-8.03-6.23A23.96 23.96 0 000 24c0 3.86.93 7.5 2.82 10.66l8.03-6.23z"/>
+                                <path fill="#34A853" d="M24 48c6.39 0 11.9-2.11 15.87-5.74l-7.19-5.6c-2 1.34-4.55 2.14-8.68 2.14-6.04 0-11.14-3.56-13.15-8.61l-8.03 6.23C6.87 42.84 14.82 48 24 48z"/>
+                            </svg>
+                            <span>Google</span>
+                        </a>
                     </div>
 
                     {{-- Link ke register --}}
@@ -151,37 +146,6 @@
                     alt="Ilustrasi login aman"
                     class="w-full h-auto object-contain"
                 >
-            </div>
-        </div>
-
-        {{-- MODAL BLUR UNTUK GOOGLE / FACEBOOK --}}
-        <div
-            x-cloak
-            x-show="showGoogle || showFacebook"
-            class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm"
-        >
-            <div
-                x-transition
-                class="bg-white rounded-2xl shadow-xl p-6 max-w-sm w-full text-center mx-4"
-            >
-                <h3 class="text-lg font-semibold mb-2">
-                    Segera Hadir
-                </h3>
-                <p class="text-sm text-gray-500 mb-4">
-                    <span x-show="showGoogle">
-                        Fitur masuk dengan Google belum diaktifkan.
-                    </span>
-                    <span x-show="showFacebook">
-                        Fitur masuk dengan Facebook belum diaktifkan.
-                    </span>
-                </p>
-                <button
-                    type="button"
-                    @click="showGoogle = false; showFacebook = false"
-                    class="px-5 py-2 rounded-full bg-blue-500 hover:bg-blue-600 text-white text-sm font-medium"
-                >
-                    Mengerti
-                </button>
             </div>
         </div>
     </div>
